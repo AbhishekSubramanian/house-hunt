@@ -1,0 +1,12 @@
+#1: Extrmely logically, and very precisely complete the following task for me - ensuring to be extremely technically logical and sound while building this application opput. I need you to think well, from an applications(product) perspective, and ensure to make this application extremely accurate. 
+#2: The task is to build an elegant and extremely functional application which will help a user select the best possible relevant apartment to rent close to their work place. 
+#2.1: The first task of this process is to extremely curate a very comprehensive and throrough datset of apartment listings that satisfy a few criterias: Mainly proximity to the workplace (Verizon Corporate Office, 600 Hidden Ridge, Irving, TX 75038), accessibility through public transit [Max acceptable travel time of 50 minutes-1 hour]. Do not source apartments that are extremely expensive (nothing over $1600)
+#2.1.1: This is the most crucial part in building out this application well. Ensure to be very patient, extremely meticulous and curate a very accurate, extremely comprhensive dataset.
+#2.1.2: Feel free to use any method to store/ access this database: csv, mysql, etc.
+#2.1.3: Here are some propoerties I am currently interested in -
+#2.2: Once the datset has confidently been built out, develop a really intuitive, extremely responsive, solid website that I can then use to filter out apartments across various metrics like - rent, neighbourhood, security, lack of pests, commute, etc. 
+#2.3: I need you to build out a very intuitive, extrmely beautiful section in this website, which will contain an extremely beautiful representaion of this data (Some form of a visual map). 
+#2.4: Additionally - see if you can add live listings, and a way for me to refresh the website to get even more relevant, more recent listings as I use the website. 
+#3: Use very good development principles - setup a backend using fastapi if required, ansd use react, vite for the frontend.. 
+#4: I need you to cook with this!! This must be the best possible application you've every developed. 
+#4.1: Meticulously review your work for bugs. errors, inconsitencies by acting as a strict but fair judge, after the implementation is complete. 

@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+/* Enable class-based dark mode (toggle via .dark on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f6f9;
+  --bg-grad: radial-gradient(1200px 600px at 80% -10%, #e4f4f1 0%, transparent 55%),
+    radial-gradient(900px 500px at -10% 10%, #e7edf7 0%, transparent 50%);
+  --surface: #ffffff;
+  --surface-2: #f1f4f8;
+  --surface-3: #e9eef4;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-soft: #334155;
+  --muted: #64748b;
+  --accent: #0d9488;
+  --accent-2: #14b8a6;
+  --accent-soft: #ccfbf1;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #070b16;
+  --bg-grad: radial-gradient(1100px 600px at 85% -15%, rgba(13, 148, 136, 0.16) 0%, transparent 55%),
+    radial-gradient(900px 520px at -10% 0%, rgba(56, 89, 168, 0.18) 0%, transparent 50%);
+  --surface: #0f1626;
+  --surface-2: #151e31;
+  --surface-3: #1c2840;
+  --border: #233047;
+  --border-strong: #324563;
+  --text: #e8eef7;
+  --text-soft: #c3cedd;
+  --muted: #8a9ab2;
+  --accent: #2dd4bf;
+  --accent-2: #14b8a6;
+  --accent-soft: #0b3b35;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  /* Avoid accidental horizontal scroll and tap-highlight flashes on mobile,
+     and stop mobile browsers from auto-inflating text on orientation change. */
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 11px;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, var(--accent-2), var(--accent));
+    border-color: transparent;
+    color: #03211d;
+  }
+  .dark .btn-primary {
+    color: #04231f;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.06);
+    background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface-2);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+  }
+
+  .chip-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+
+  .input {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+  }
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+}
+
+/* Prevent iOS Safari from auto-zooming when focusing a text field: any control
+   below 16px triggers the zoom, so bump form controls to 16px on small screens.
+   (Unlayered rule -> overrides the .input component-layer font-size.) */
+@media (max-width: 640px) {
+  .input,
+  input[type='text'],
+  input[type='search'],
+  input[type='number'],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  cursor: pointer;
+}
+
+/* Leaflet dark tuning + marker labels */
+.leaflet-container {
+  background: var(--surface-2);
+  font-family: inherit;
+}
+.dark .leaflet-tile {
+  filter: brightness(0.82) invert(1) contrast(0.86) hue-rotate(180deg) saturate(0.7) brightness(1.06);
+}
+.dark .leaflet-control-attribution,
+.dark .leaflet-control-zoom a {
+  background: rgba(15, 22, 38, 0.85) !important;
+  color: var(--muted) !important;
+}
+.marker-pin {
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 11px;
+  color: #04231f;
+  border-radius: 50% 50% 50% 2px;
+  transform: rotate(45deg);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.marker-pin > span {
+  transform: rotate(-45deg);
+}
+.leaflet-popup-content-wrapper {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+}
+.leaflet-popup-tip {
+  background: var(--surface);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.25s ease both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}

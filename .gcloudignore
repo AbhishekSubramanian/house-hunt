@@ -1,0 +1,26 @@
+# Controls what `gcloud run deploy --source .` uploads to Cloud Build.
+# (When this file exists, gcloud ignores .gitignore.)
+# IMPORTANT: the seeded DB (backend/data/house_hunt.db) and commute cache
+# (backend/data/cache/) are intentionally NOT ignored so they ship in the image.
+
+.git/
+.gitignore
+
+# Heavy local-only directories
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+
+# Raw GTFS feed (~8 MB) — only seed.py needs it; the cache is already built
+backend/data/gtfs/
+
+# Python caches / local artifacts
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+*.log
+.env
+backend/.env
+
+# Editor/agent noise
+.cursor/

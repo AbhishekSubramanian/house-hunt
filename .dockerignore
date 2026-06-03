@@ -1,0 +1,20 @@
+# Keep the build context (and final image) lean.
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Python virtualenv — deps are reinstalled from requirements.txt in the image.
+backend/.venv/
+
+# Node deps + prior builds — the frontend is rebuilt inside stage 1.
+frontend/node_modules/
+frontend/dist/
+
+# Raw GTFS feed (~8 MB) is only needed by seed.py; the commute cache is baked in.
+backend/data/gtfs/
+
+# Misc
+.git/
+*.log
+.env
+backend/.env
