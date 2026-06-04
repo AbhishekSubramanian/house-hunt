@@ -1,0 +1,8 @@
+#1: Ask me extremely thougtful and insightful questions that I can answer to logically improve this website, such that it is genuinely different when compared to the other rental sights like: zillow/ apartments.com/ apartments list, etc. 
+#1.1: Once I answer the questions, prepare an MD file/ plan document you can later use to implement these changes. 
+#1.1.1: The implementation part of this prompt primarly deals with making the below frontend changes mentioned in '#2, #3'.
+#2: I want an experimental UI section that is EXTREMELY sleek and elegant, buttery smooth, follows extremely good design principles, design scheme (typography, color scheme [use classy, but fun colors: use an orange/ yelloe theme: suggest a more suitable color scheme for an experimental rental website if you think otherwise], etc.) that can be accessed using a fun, aethetically pleasing toggle in the current UI. 
+#2.1: The experimental section must use the new cool 'pre-text' (cheng lou) concept that recently came out [https://github.com/chenglou/pretext ]
+#2.1.1: Teach me about how this works along the way! [Have a section that explains how pre-text works, and what it specifically is, why it was built (what problem it solves)]
+#2.2: This experimental UI must retain all core functionalities in terms of logic and functionality as the current application: this is essentially just ann additional UI overall.
+#3: Make sure you make logical non-breaking changes. After you complete your implementation - ensure to behave like a strict but fair judge and go over the overall implementation to ensure it is sound.

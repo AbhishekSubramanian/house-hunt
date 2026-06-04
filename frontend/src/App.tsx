@@ -6,6 +6,8 @@ import { Insights } from './components/Insights'
 import { ListingCard } from './components/ListingCard'
 import { ListingDetail } from './components/ListingDetail'
 import { MapView } from './components/MapView'
+import { ExperimentalApp } from './experimental/ExperimentalApp'
+import type { UiMode } from './experimental/UiModeToggle'
 import { useListings, useMeta, useRefresh } from './hooks/useData'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { sortProperties } from './lib/score'
@@ -32,6 +34,7 @@ type Toast = { id: number; kind: 'ok' | 'err' | 'info'; text: string }
 
 export default function App() {
   const [dark, setDark] = useState(() => localStorage.getItem('hh:dark') !== 'false')
+  const [uiMode, setUiMode] = useState<UiMode>(() => (localStorage.getItem('hh:ui') === 'experimental' ? 'experimental' : 'classic'))
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS)
   const [weights, setWeights] = useState<Weights>(DEFAULT_WEIGHTS)
   const [sort, setSort] = useState<SortKey>('match')
@@ -57,6 +60,11 @@ export default function App() {
     document.documentElement.classList.toggle('dark', dark)
     localStorage.setItem('hh:dark', String(dark))
   }, [dark])
+
+  const changeUiMode = (m: UiMode) => {
+    setUiMode(m)
+    localStorage.setItem('hh:ui', m)
+  }
 
   const patchFilters = (patch: Partial<Filters>) => setFilters((f) => ({ ...f, ...patch }))
 
@@ -103,6 +111,11 @@ export default function App() {
   // Search is part of the server query; mirror it into filters.
   const setSearch = (search: string) => patchFilters({ search })
 
+  // Opt-in experimental "Prospect" surface — additive, reuses the same data/logic.
+  if (uiMode === 'experimental') {
+    return <ExperimentalApp dark={dark} onToggleDark={() => setDark((d) => !d)} onMode={changeUiMode} />
+  }
+
   return (
     <div className="h-dvh flex flex-col">
       <Header
@@ -117,6 +130,8 @@ export default function App() {
         refreshing={refresh.isPending}
         shown={visible.length}
         total={totalCount}
+        uiMode={uiMode}
+        onUiMode={changeUiMode}
       />
 
       <div className="flex-1 min-h-0 flex gap-4 p-4 lg:p-5">

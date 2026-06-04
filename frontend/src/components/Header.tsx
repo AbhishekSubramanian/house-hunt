@@ -1,4 +1,5 @@
 import { Download, LayoutGrid, List, Map as MapIcon, Moon, RefreshCw, Search, Sun, TrainFront, TrendingUp } from 'lucide-react'
+import { UiModeToggle, type UiMode } from '../experimental/UiModeToggle'
 import { exportCsvUrl } from '../lib/api'
 import { relativeTime } from '../lib/format'
 import type { Meta } from '../lib/types'
@@ -24,6 +25,8 @@ export function Header({
   refreshing,
   shown,
   total,
+  uiMode,
+  onUiMode,
 }: {
   meta?: Meta
   search: string
@@ -36,6 +39,8 @@ export function Header({
   refreshing: boolean
   shown: number
   total: number
+  uiMode: UiMode
+  onUiMode: (m: UiMode) => void
 }) {
   return (
     <header
@@ -112,6 +117,7 @@ export function Header({
           <RefreshCw size={15} className={refreshing ? 'spin' : ''} />
           <span className="hidden sm:inline">{refreshing ? 'Refreshing…' : 'Refresh'}</span>
         </button>
+        <UiModeToggle mode={uiMode} onChange={onUiMode} />
       </div>
     </header>
   )

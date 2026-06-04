@@ -287,3 +287,266 @@ input[type='range']::-moz-range-thumb {
 .spin {
   animation: spin 0.9s linear infinite;
 }
+
+/* ============================================================================
+   EXPERIMENTAL UI — "Prospect" surface (Luminous Depth · graphite + iris)
+   Scoped entirely under .exp so the classic teal theme is never touched.
+   We redefine the SAME custom properties used across the app, so embedded
+   components (MapView, Insights, primitives) inherit this palette for free.
+
+   Design language: near-monochrome graphite with a single luminous iris accent
+   reserved for match scores, primary actions, focus and active states. Depth
+   comes from hairline borders, a faint top "sheen", a soft aurora gradient-mesh
+   backdrop and accent-tinted glow — not from heavy shadows or ubiquitous glass.
+   Tuned dark-first; the light palette is a polished mirror.
+   ========================================================================== */
+.exp {
+  /* Editorial serif for names/headings; Inter stays for all functional text. */
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  /* Light: alabaster paper, slate ink. */
+  --bg: #faf9f6;
+  --bg-grad: radial-gradient(820px 480px at 84% -12%, rgba(44, 62, 80, 0.06) 0%, transparent 56%),
+    radial-gradient(680px 440px at -6% 4%, rgba(255, 252, 0, 0.07) 0%, transparent 52%);
+  --surface: #ffffff;
+  --surface-2: #f3f3ef;
+  --surface-3: #e9e9e2;
+  --border: #e4e3db;
+  --border-strong: #cfcec4;
+  --text: #2c3e50;
+  --text-soft: #4f5d6b;
+  --muted: #8b95a0;
+  --accent: #bd081c;
+  --accent-2: #d81e2f;
+  --accent-soft: #fbe7e9;
+  --accent-ink: #ffffff;
+  --highlight: #fffc00;
+  --highlight-ink: #2c3e50;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  --glow: 0 12px 38px -12px color-mix(in srgb, var(--accent) 34%, transparent);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%);
+  --shadow: 0 1px 2px rgba(44, 62, 80, 0.06), 0 14px 32px -14px rgba(44, 62, 80, 0.16);
+  --shadow-lg: 0 26px 62px -18px rgba(44, 62, 80, 0.26);
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  font-feature-settings: 'cv11', 'ss01';
+  letter-spacing: -0.003em;
+}
+
+.dark .exp {
+  /* Dark: deep slate, with the named #2C3E50 elevated as a surface. */
+  --bg: #11181f;
+  --bg-grad: radial-gradient(900px 540px at 84% -14%, rgba(44, 62, 80, 0.55) 0%, transparent 58%),
+    radial-gradient(760px 480px at -8% 2%, rgba(189, 8, 28, 0.12) 0%, transparent 54%),
+    radial-gradient(560px 520px at 52% 122%, rgba(255, 252, 0, 0.06) 0%, transparent 60%);
+  --surface: #1b2630;
+  --surface-2: #22303d;
+  --surface-3: #2c3e50;
+  --border: #34495c;
+  --border-strong: #46617b;
+  --text: #eef2f5;
+  --text-soft: #c0cbd6;
+  --muted: #859aac;
+  --accent: #f23b51;
+  --accent-2: #ff5a6e;
+  --accent-soft: rgba(242, 59, 81, 0.16);
+  --accent-ink: #ffffff;
+  --highlight: #fffc00;
+  --highlight-ink: #2c3e50;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  --glow: 0 16px 50px -14px color-mix(in srgb, var(--accent) 48%, transparent);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 42%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 72px -20px rgba(0, 0, 0, 0.78);
+  color-scheme: dark;
+}
+
+/* Primary action + brand mark: the single iris "pop", lit with accent glow.
+   Unlayered so it overrides the layered .btn-primary base within .exp only. */
+.exp .btn-primary {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: var(--accent-ink);
+  border-color: transparent;
+  box-shadow: var(--glow);
+}
+.exp .btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+/* Luminous panels: hairline border + a faint top sheen for "lit-from-above"
+   depth, without leaning on heavy shadows. */
+.exp .card {
+  background-image: var(--sheen);
+  background-repeat: no-repeat;
+  background-size: 100% 72px;
+}
+
+/* Interactive feed card — lifts and lights its edge on hover; iris ring when
+   active. Conflicting inline styles were removed from the component so these
+   :hover / [data-active] rules win cleanly. */
+.exp-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  will-change: transform;
+}
+.exp-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.exp-card[data-active='true'] {
+  border-color: color-mix(in srgb, var(--accent) 72%, transparent);
+  box-shadow: 0 0 0 1px var(--accent), var(--glow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-card,
+  .exp-card:hover {
+    transform: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+}
+
+/* Editorial display type — a high-contrast serif for names/headings. */
+.exp-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.exp-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.exp-rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), transparent);
+}
+
+/* Highlighter pen (DOM) — a yellow marker swipe behind text, slate ink on top.
+   The swipe stops short of the full line-height so it reads like a real marker. */
+.exp-mark {
+  background: linear-gradient(180deg, transparent 14%, var(--highlight) 14%, var(--highlight) 90%, transparent 90%);
+  color: var(--highlight-ink);
+  font-weight: 600;
+  padding: 0 3px;
+  margin: 0 -1px;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* The "pretext lens" — a live readout proving the reflow-free relayout. */
+.exp-lens {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-soft);
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+.exp-lens b {
+  color: var(--accent);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.exp-lens__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--highlight);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--highlight) 28%, transparent);
+}
+
+/* The featured canvas; sizing handled in JS (hi-DPI). */
+.exp-canvas {
+  display: block;
+  width: 100%;
+}
+
+/* Band header sticky labels. */
+.exp-band-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+/* The fun UI-mode toggle pill. */
+.ui-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  overflow: hidden;
+}
+.ui-toggle__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  box-shadow: var(--glow);
+  transition: left 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ui-toggle__seg {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.ui-toggle__spark {
+  animation: sparkPulse 2.4s ease-in-out infinite;
+}
+@keyframes sparkPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+/* Soft entrance used across the experimental surface. Fill mode is `backwards`
+   (not `both`) so the final transform isn't pinned after the animation ends —
+   that lets .exp-card:hover own the transform, and the pre-start hold doubles as
+   a clean staggered reveal (cards wait invisibly until their delay elapses). */
+@keyframes expRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.exp-rise {
+  animation: expRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
